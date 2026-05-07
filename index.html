@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 알쏭달쏭 우리말 맞춤법 챌린지 🌸</title>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #FFF0F5;
+            font-family: 'Jua', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+        
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.2);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            border: 4px solid #FFC0CB;
+        }
+
+        h1 {
+            color: #FF69B4;
+            font-size: 28px;
+            margin-bottom: 5px;
+            text-shadow: 1px 1px 2px rgba(255, 182, 193, 0.5);
+        }
+
+        #intro-screen h1, #difficulty-screen h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+        #intro-screen p, #difficulty-screen p {
+            font-size: 18px;
+            color: #8B008B;
+            margin-bottom: 30px;
+        }
+        
+        .start-btn {
+            font-family: 'Jua', sans-serif;
+            background: #FF69B4;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 20px;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px rgba(255, 105, 180, 0.4);
+            margin-top: 10px;
+        }
+        .start-btn:hover {
+            background: #FF1493;
+            transform: translateY(-2px);
+        }
+
+        .diff-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .diff-btn {
+            font-family: 'Jua', sans-serif;
+            background: #f8f8f8;
+            color: #333;
+            border: 3px solid #FFC0CB;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .diff-btn:hover {
+            background: #FFE4E1;
+            border-color: #FF69B4;
+            transform: translateY(-2px);
+        }
+
+        #difficulty-screen, #app {
+            display: none; 
+        }
+
+        .level-info {
+            background: #FFE4E1;
+            color: #D11585;
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .progress {
+            font-size: 14px;
+            color: #FF69B4;
+            margin-bottom: 10px;
+        }
+        .question-box {
+            margin-bottom: 25px;
+        }
+        .quiz-text {
+            font-size: 32px; 
+            font-weight: bold;
+            color: #C71585;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+            line-height: 1.3;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        button.option-btn {
+            font-family: 'Jua', sans-serif;
+            background: #FF69B4; 
+            color: white;        
+            font-weight: bold;
+            border: 2px solid #FF69B4; 
+            padding: 15px;
+            border-radius: 20px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(255, 105, 180, 0.4);
+        }
+        
+        button.option-btn:hover {
+            background: #FF1493; 
+            border: 2px solid #FF1493;
+            transform: translateY(-2px);
+        }
+        
+        #message {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #FF1493;
+            height: 60px; 
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+<div id="intro-screen" class="card">
+    <h1>MANNAL 우리말 맞춤법</h1>
+    <p>교과서 속 헷갈리는 우리말!<br>맞춤법 마스터가 되어볼까요?</p>
+    <button class="start-btn" onclick="goToDifficultySelection()">도전 시작! 확인!</button>
+</div>
+
+<div id="difficulty-screen" class="card">
+    <h1>🎯 난이도 선택</h1>
+    <p>자신 있는 단계를 골라주세요!</p>
+    <div class="diff-options">
+        <button class="diff-btn" onclick="startGame('초급')">🌱 초급 (자주 틀리는 말)</button>
+        <button class="diff-btn" onclick="startGame('중급')">🌿 중급 (알송한 맞춤법)</button>
+        <button class="diff-btn" onclick="startGame('고급')">🔥 고급 (최고난도 맞춤법)</button>
+    </div>
+</div>
+
+<div id="app" class="card">
+    <h1>🌸 우리말 챌린지 🌸</h1>
+    <div class="level-info" id="level-display">Level 1</div>
+    <div class="progress" id="progress-display">현재 레벨 진행도: 0 / 1</div>
+    
+    <div class="question-box">
+        <div class="quiz-text" id="quiz-display"></div>
+        <div style="color: #8B008B; font-size: 16px;">어느 것이 올바른 표현일까요?</div>
+    </div>
+
+    <div class="options" id="options-container"></div>
+
+    <div id="message"></div>
+</div>
+
+<script>
+    /* =======================================================
+       🔊 효과음 및 오디오 설정 
+       ======================================================= */
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    let audioCtx;
+
+    function initAudio() {
+        if (!audioCtx) {
+            audioCtx = new AudioContext();
+        }
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+        }
+    }
+
+    function playTone(freq, type, duration, startTime) {
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + startTime);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + startTime);
+        gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + startTime + duration);
+        osc.stop(audioCtx.currentTime + startTime + duration);
+    }
+
+    function playDingDong() {
+        initAudio();
+        playTone(659.25, 'sine', 0.5, 0);       
+        playTone(523.25, 'sine', 0.5, 0.4);     
+    }
+
+    function playBeepBeep() {
+        initAudio();
+        playTone(300, 'square', 0.2, 0);        
+        playTone(300, 'square', 0.2, 0.3);      
+    }
+
+    /* =======================================================
+       🚀 교과서 우리말 맞춤법 데이터베이스 (난이도별 20개씩)
+       ======================================================= */
+    const wordDB = [
+        // 🌱 초급 (20개)
+        { difficulty: "초급", quiz: "어제보다 몸이 훨씬 (낫다 / 낮다)", options: ["낫다", "낮다"], answer: "낫다" },
+        { difficulty: "초급", quiz: "그건 절대 (안 돼 / 안 대)", options: ["안 돼", "안 대"], answer: "안 돼" },
+        { difficulty: "초급", quiz: "사과를 (껍질째 / 껍질채) 먹다", options: ["껍질째", "껍질채"], answer: "껍질째" },
+        { difficulty: "초급", quiz: "오늘 기분이 (왠지 / 웬지) 좋아", options: ["왠지", "웬지"], answer: "왠지" },
+        { difficulty: "초급", quiz: "나중에 (봬요 / 뵈요)", options: ["봬요", "뵈요"], answer: "봬요" },
+        { difficulty: "초급", quiz: "문제를 (마치다 / 맞히다)", options: ["맞히다", "마치다"], answer: "맞히다" },
+        { difficulty: "초급", quiz: "시간이 (금세 / 금새) 지나갔어", options: ["금세", "금새"], answer: "금세" },
+        { difficulty: "초급", quiz: "이게 (어떡해 / 어떻게) 된 일이야?", options: ["어떻게", "어떡해"], answer: "어떻게" },
+        { difficulty: "초급", quiz: "친구와 (같이 / 가치) 가자", options: ["같이", "가치"], answer: "같이" },
+        { difficulty: "초급", quiz: "옷에 먼지를 (털다 / 탈다)", options: ["털다", "탈다"], answer: "털다" },
+        { difficulty: "초급", quiz: "바람이 (불다 / 붇다)", options: ["불다", "붇다"], answer: "불다" },
+        { difficulty: "초급", quiz: "일기를 (쓰다 / 씌다)", options: ["쓰다", "씌다"], answer: "쓰다" },
+        { difficulty: "초급", quiz: "정답을 (맞추다 / 맞히다)", options: ["맞히다", "맞추다"], answer: "맞히다" },
+        { difficulty: "초급", quiz: "가방을 (메다 / 매다)", options: ["메다", "매다"], answer: "메다" },
+        { difficulty: "초급", quiz: "신발끈을 (매다 / 메다)", options: ["매다", "메다"], answer: "매다" },
+        { difficulty: "초급", quiz: "밥을 (먹다 / 먹따)", options: ["먹다", "먹따"], answer: "먹다" },
+        { difficulty: "초급", quiz: "하늘이 (파랗다 / 파랐다)", options: ["파랗다", "파랐다"], answer: "파랗다" },
+        { difficulty: "초급", quiz: "귀여운 (강아지 / 강아쥐)", options: ["강아지", "강아쥐"], answer: "강아지" },
+        { difficulty: "초급", quiz: "숙제를 (하다 / 하따)", options: ["하다", "하따"], answer: "하다" },
+        { difficulty: "초급", quiz: "무릎을 (꿇다 / 꿀다)", options: ["꿇다", "꿀다"], answer: "꿇다" },
+
+        // 🌿 중급 (20개)
+        { difficulty: "중급", quiz: "(며칠 / 몇일) 동안 아팠어", options: ["며칠", "몇일"], answer: "며칠" },
+        { difficulty: "중급", quiz: "성격이 (희한하다 / 희안하다)", options: ["희한하다", "희안하다"], answer: "희한하다" },
+        { difficulty: "중급", quiz: "생각이 (안 나 / 안나)", options: ["안 나", "안나"], answer: "안 나" },
+        { difficulty: "중급", quiz: "비빔밥을 (비벼 / 비벼라)", options: ["비벼", "비벼라"], answer: "비벼" },
+        { difficulty: "중급", quiz: "설탕을 (적당히 / 적당이) 넣으렴", options: ["적당히", "적당이"], answer: "적당히" },
+        { difficulty: "중급", quiz: "꽃이 (피었습니다 / 피었슴니다)", options: ["피었습니다", "피었슴니다"], answer: "피었습니다" },
+        { difficulty: "중급", quiz: "길을 (잃다 / 일타)", options: ["잃다", "일타"], answer: "잃다" },
+        { difficulty: "중급", quiz: "너를 (믿어 / 미더)", options: ["믿어", "미더"], answer: "믿어" },
+        { difficulty: "중급", quiz: "그건 (가짜 / 가짜로)", options: ["가짜", "가짜로"], answer: "가짜" },
+        { difficulty: "중급", quiz: "문을 (잠그다 / 잠구다)", options: ["잠그다", "잠구다"], answer: "잠그다" },
+        { difficulty: "중급", quiz: "김치를 (담그다 / 담구다)", options: ["담그다", "담구다"], answer: "담그다" },
+        { difficulty: "중급", quiz: "얼굴이 (붓다 / 불다)", options: ["붓다", "불다"], answer: "붓다" },
+        { difficulty: "중급", quiz: "라면이 (붇다 / 붓다)", options: ["붇다", "붓다"], answer: "붇다" },
+        { difficulty: "중급", quiz: "재산을 (늘리다 / 늘이다)", options: ["늘리다", "늘이다"], answer: "늘리다" },
+        { difficulty: "중급", quiz: "고무줄을 (늘이다 / 늘리다)", options: ["늘이다", "늘리다"], answer: "늘이다" },
+        { difficulty: "중급", quiz: "거리가 (가깝다 / 가깝따)", options: ["가깝다", "가깝따"], answer: "가깝다" },
+        { difficulty: "중급", quiz: "우유를 (마시다 / 마시따)", options: ["마시다", "마시따"], answer: "마시다" },
+        { difficulty: "중급", quiz: "이게 (웬 / 원) 떡이야?", options: ["웬", "원"], answer: "웬" },
+        { difficulty: "중급", quiz: "마음이 (설레다 / 설레이다)", options: ["설레다", "설레이다"], answer: "설레다" },
+        { difficulty: "중급", quiz: "전화번호를 (가르쳐 / 가리켜) 줘", options: ["가르쳐", "가리켜"], answer: "가르쳐" },
+
+        // 🔥 고급 (20개)
+        { difficulty: "고급", quiz: "오랜만에 (봬요 / 뵈요)", options: ["봬요", "뵈요"], answer: "봬요" },
+        { difficulty: "고급", quiz: "그는 (내로라하는 / 내노라하는) 전문가다", options: ["내로라하는", "내노라하는"], answer: "내로라하는" },
+        { difficulty: "고급", quiz: "바람에 문이 (발칵 / 벌컥) 열렸다", options: ["발칵", "벌컥"], answer: "발칵" },
+        { difficulty: "고급", quiz: "정답을 (맞혔다 / 맞췄다)", options: ["맞혔다", "맞췄다"], answer: "맞혔다" },
+        { difficulty: "고급", quiz: "옷감의 (너비 / 넓이)가 좁다", options: ["너비", "넓이"], answer: "너비" },
+        { difficulty: "고급", quiz: "그 일은 (생각건대 / 생각컨대)", options: ["생각건대", "생각컨대"], answer: "생각건대" },
+        { difficulty: "고급", quiz: "어원이 (불분명하다 / 불분명타)", options: ["불분명하다", "불분명타"], answer: "불분명하다" },
+        { difficulty: "고급", quiz: "찌개를 (끓이다 / 끓치다)", options: ["끓이다", "끓치다"], answer: "끓이다" },
+        { difficulty: "고급", quiz: "배가 (고프다 / 고푸다)", options: ["고프다", "고푸다"], answer: "고프다" },
+        { difficulty: "고급", quiz: "햇볕이 (내리쬐다 / 내리죄다)", options: ["내리쬐다", "내리죄다"], answer: "내리쬐다" },
+        { difficulty: "고급", quiz: "가슴이 (뭉클하다 / 뭉쿨하다)", options: ["뭉클하다", "뭉쿨하다"], answer: "뭉클하다" },
+        { difficulty: "고급", quiz: "편지를 (부치다 / 붙이다)", options: ["부치다", "붙이다"], answer: "부치다" },
+        { difficulty: "고급", quiz: "우표를 (붙이다 / 부치다)", options: ["붙이다", "부치다"], answer: "붙이다" },
+        { difficulty: "고급", quiz: "일이 (뒤처지다 / 뒤쳐지다)", options: ["뒤처지다", "뒤쳐지다"], answer: "뒤처지다" },
+        { difficulty: "고급", quiz: "화장이 (들떠 / 들떠라)", options: ["들떠", "들떠라"], answer: "들떠" },
+        { difficulty: "고급", quiz: "껍질을 (벗기다 / 베기다)", options: ["벗기다", "베기다"], answer: "벗기다" },
+        { difficulty: "고급", quiz: "답을 (적다 / 적따)", options: ["적다", "적따"], answer: "적다" },
+        { difficulty: "고급", quiz: "바람에 (나부끼다 / 나부끼따)", options: ["나부끼다", "나부끼따"], answer: "나부끼다" },
+        { difficulty: "고급", quiz: "어둠 속에 (잠기다 / 잠구다)", options: ["잠기다", "잠구다"], answer: "잠기다" },
+        { difficulty: "고급", quiz: "태풍이 (휘몰아치다 / 휘몰아치따)", options: ["휘몰아치다", "휘몰아치따"], answer: "휘몰아치다" }
+    ];
+
+    let fullDifficultyDB = []; 
+    let filteredDB = []; 
+    let solvedQuizzes = []; 
+    let currentLevel = 1;
+    const maxLevel = 100;
+    let questionsToAnswer = 1; 
+    let currentQuestionCount = 0; 
+    let currentCorrectAnswer = "";
+
+    const introScreen = document.getElementById("intro-screen");
+    const difficultyScreen = document.getElementById("difficulty-screen");
+    const appScreen = document.getElementById("app");
+    const levelDisplay = document.getElementById("level-display");
+    const progressDisplay = document.getElementById("progress-display");
+    const quizDisplay = document.getElementById("quiz-display");
+    const optionsContainer = document.getElementById("options-container");
+    const messageDisplay = document.getElementById("message");
+
+    function goToDifficultySelection() {
+        initAudio(); 
+        introScreen.style.display = "none";
+        difficultyScreen.style.display = "block";
+    }
+
+    function startGame(selectedDifficulty) {
+        initAudio();
+        
+        fullDifficultyDB = wordDB.filter(item => item.difficulty === selectedDifficulty);
+        filteredDB = [...fullDifficultyDB];
+        solvedQuizzes = []; 
+        
+        difficultyScreen.style.display = "none";
+        appScreen.style.display = "block";
+        
+        levelDisplay.innerText = `${selectedDifficulty} - Level 1`;
+        
+        generateQuestion();
+    }
+
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
+    /* =======================================================
+       ✨ 보상 및 격려 메시지 시스템
+       ======================================================= */
+    function getLevelUpPopupMessage(level) {
+        if (level <= 5) return `[레벨 ${level} 달성]\n오! 우리말 실력 폼 미쳤다! 국어 천재의 등장! 🌟`;
+        if (level <= 10) return `[레벨 ${level} 달성]\n와... 맞춤법 척척박사님? 세종대왕님이 흐뭇해하심! 👑`;
+        return `[레벨 ${level} 달성]\n대단해요! 당신의 지식에 무릎을 탁 치고 갑니다! 👏`;
+    }
+
+    const MZRewards = [
+        "다이어트 안 해도 1kg 순삭! 폼 미쳤다! 🏃‍♀️💨",
+        "오늘 먹은 야식 0칼로리 매직 발동! 🍗💖",
+        "이번 주 로또 1등 당첨 기운 뿜뿜! 인생 역전! 🎉",
+        "길 가다 이상형이 번호 물어봄! 완전 럭키비키잖아 🍀"
+    ];
+
+    /* =======================================================
+       🎮 게임 메인 로직 (2지선다 최적화)
+       ======================================================= */
+    function generateQuestion() {
+        messageDisplay.innerText = "";
+        progressDisplay.innerText = `현재 레벨 진행도: ${currentQuestionCount} / ${questionsToAnswer}`;
+        
+        if (filteredDB.length === 0) {
+            filteredDB = fullDifficultyDB.filter(item => !solvedQuizzes.includes(item.quiz));
+            
+            if (filteredDB.length === 0) {
+                alert("🎉 모든 문제를 클리어하셨습니다! 다시 처음부터 도전해보세요! 🎉");
+                solvedQuizzes = []; 
+                filteredDB = [...fullDifficultyDB]; 
+                currentLevel = 1;
+                questionsToAnswer = 1;
+                currentQuestionCount = 0;
+                const currentDifficultyText = levelDisplay.innerText.split(' - ')[0];
+                levelDisplay.innerText = `${currentDifficultyText} - Level 1`;
+            }
+        }
+
+        const currentItem = filteredDB[Math.floor(Math.random() * filteredDB.length)];
+        currentCorrectAnswer = currentItem.answer;
+        
+        quizDisplay.innerText = currentItem.quiz;
+
+        // 데이터베이스의 options를 섞어서 버튼 생성 (2지선다)
+        let options = shuffleArray([...currentItem.options]);
+
+        optionsContainer.innerHTML = "";
+        options.forEach(optionText => {
+            const btn = document.createElement("button");
+            btn.className = "option-btn";
+            btn.innerText = optionText;
+            btn.onclick = () => checkAnswer(optionText, currentItem.quiz);
+            optionsContainer.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(selectedOption, quizText) {
+        if (selectedOption === currentCorrectAnswer) {
+            playDingDong(); 
+            currentQuestionCount++;
+            
+            if (!solvedQuizzes.includes(quizText)) {
+                solvedQuizzes.push(quizText);
+            }
+            
+            filteredDB = filteredDB.filter(item => item.quiz !== quizText);
+
+            messageDisplay.style.color = "#FF1493";
+            messageDisplay.innerText = "정답입니다! 찰떡같은 맞춤법! 💕";
+
+            setTimeout(() => {
+                if (currentQuestionCount >= questionsToAnswer) {
+                    if (currentLevel >= maxLevel) {
+                        alert("최고 레벨에 도달했습니다! 당신은 우리말 마스터!"); 
+                        return;
+                    }
+                    currentLevel++;
+                    questionsToAnswer = currentLevel; 
+                    currentQuestionCount = 0;
+                    
+                    const currentDifficultyText = levelDisplay.innerText.split(' - ')[0];
+                    levelDisplay.innerText = `${currentDifficultyText} - Level ${currentLevel}`;
+                    
+                    alert(getLevelUpPopupMessage(currentLevel));
+
+                    const randomReward = MZRewards[Math.floor(Math.random() * MZRewards.length)];
+                    messageDisplay.innerHTML = `정말 똑똑하시네요!<br><span style="color:#2C5F2D; font-size:15px; font-weight:bold;">🎁 보너스: ${randomReward}</span>`;
+                    
+                    optionsContainer.innerHTML = ""; 
+                    const nextLevelBtn = document.createElement("button");
+                    nextLevelBtn.className = "start-btn"; 
+                    nextLevelBtn.style.width = "100%";
+                    nextLevelBtn.innerText = "다음 단계로 가즈아! 🚀";
+                    nextLevelBtn.onclick = () => {
+                        generateQuestion(); 
+                    };
+                    optionsContainer.appendChild(nextLevelBtn);
+                    return; 
+                }
+                
+                setTimeout(() => {
+                    generateQuestion();
+                }, 800);
+
+            }, 500); 
+        } else {
+            playBeepBeep(); 
+            messageDisplay.style.color = "red";
+            messageDisplay.innerText = "앗! 아쉬워요. 다시 집중해볼까요? 😢";
+            currentQuestionCount = 0;
+            setTimeout(() => {
+                generateQuestion();
+            }, 1200);
+        }
+    }
+</script>
+
+</body>
+</html>
